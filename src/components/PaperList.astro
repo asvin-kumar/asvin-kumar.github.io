@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { papers: CollectionEntry<'papers'>[] }
+const { papers } = Astro.props;
+---
+<ul>
+  {papers.map((p) => p.data.underReview ? (
+    <li data-item data-tag="" data-year={p.data.year}>Under review, {p.data.year}{' '}<span class="sub">Details when public.</span></li>
+  ) : (
+    <li data-item data-tag={p.data.tags.join(' ')} data-year={p.data.year}>
+      <a href={`/papers/${p.id}/`}>{p.data.title}</a>
+{' '}<span class="sub">{p.data.authors.map((a, i) => <>{i > 0 && ', '}{a === 'A. Kumar' ? <b>{a}</b> : a}</>)}</span>{' '}
+      <span class="sub">{p.data.venue}, {p.data.year}{p.data.links.map((l) => <> · <a href={l.href}>{l.label}</a></>)}</span>
+    </li>
+  ))}
+</ul>

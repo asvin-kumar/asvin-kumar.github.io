@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Filters from '../../components/Filters.astro';
+import PostList from '../../components/PostList.astro';
+
+const posts = (await getCollection('posts', (p) => !p.data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))].sort((a, b) => b - a);
+---
+<Base title="Blog" current="blog">
+  <h2 class="pagetitle">Blog</h2>
+  <Filters tags={tags} years={years} />
+  <PostList posts={posts} />
+</Base>

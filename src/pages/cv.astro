@@ -12,7 +12,7 @@ const sections = [
     items: papers.map((p) =>
       p.data.underReview
         ? { when: String(p.data.year), what: 'Under review', where: 'Details when public' }
-        : { when: String(p.data.year), what: p.data.title, where: `${p.data.authors.join(', ')} · ${p.data.venue}` },
+        : { when: String(p.data.year), what: p.data.title, href: `/papers/${p.id}/`, where: `${p.data.authors.join(', ')} · ${p.data.venue}` },
     ),
   },
   { title: 'Awards', items: cv.awards },
@@ -28,7 +28,7 @@ const sections = [
       <h3>{s.title}</h3>
       <ul>
         {s.items.map((r) => (
-          <li class="role"><span class="when">{r.when}</span><span class="what">{r.what}</span><span class="where">{r.where}</span></li>
+          <li class="role"><span class="when">{r.when}</span><span class="what">{'href' in r ? <a href={r.href}>{r.what}</a> : r.what}</span><span class="where">{r.where}</span></li>
         ))}
       </ul>
     </>

@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Filters from '../../components/Filters.astro';
+import PaperList from '../../components/PaperList.astro';
+
+const papers = (await getCollection('papers')).sort((a, b) => b.data.year - a.data.year);
+const tags = [...new Set(papers.flatMap((p) => p.data.tags))].sort();
+const years = [...new Set(papers.map((p) => p.data.year))].sort((a, b) => b - a);
+---
+<Base title="Papers" current="papers">
+  <h2 class="pagetitle">Papers</h2>
+  <Filters tags={tags} years={years} />
+  <PaperList papers={papers} />
+</Base>

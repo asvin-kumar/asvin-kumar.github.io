@@ -1,0 +1,36 @@
+---
+// Tag and year filter rows for a list of [data-item] elements. Both rows combine (AND).
+interface Props { tags: string[]; years: (string | number)[] }
+const { tags, years } = Astro.props;
+---
+<div class="filters" data-filters>
+  <div data-group="tag" role="group" aria-label="Filter by tag">
+    <button aria-pressed="true" data-v="">All</button>{tags.map((t) => <button aria-pressed="false" data-v={t}>{t}</button>)}
+  </div>
+  <div data-group="year" role="group" aria-label="Filter by year">
+    <button aria-pressed="true" data-v="">Any year</button>{years.map((y) => <button aria-pressed="false" data-v={String(y)}>{y}</button>)}
+  </div>
+</div>
+<p class="mute empty" data-empty hidden>Nothing matches that combination.</p>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-filters]')!;
+  const state: Record<string, string> = { tag: '', year: '' };
+  const items = [...document.querySelectorAll<HTMLElement>('[data-item]')];
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  root.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    const group = b.parentElement as HTMLElement;
+    state[group.dataset.group!] = b.dataset.v!;
+    [...group.children].forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    let shown = 0;
+    items.forEach((it) => {
+      const ok =
+        (!state.tag || it.dataset.tag!.split(' ').includes(state.tag)) &&
+        (!state.year || it.dataset.year === state.year);
+      it.hidden = !ok;
+      if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+  });
+</script>

@@ -9,14 +9,14 @@ import Close from '../icons/close.svg';
 
 interface Props {
   title?: string;
-  current?: 'cv' | 'blog' | 'papers';
+  current?: 'home' | 'cv' | 'blog' | 'papers';
 }
 const { title, current } = Astro.props;
 const pageTitle = title ? `${title} · Asvin Kumar` : 'Asvin Kumar';
 const links = [
-  { label: 'About', href: '/', icon: About },
-  { label: 'Papers', href: '/#papers', key: 'papers', icon: Papers },
-  { label: 'Blog', href: '/#blog', key: 'blog', icon: Blog },
+  { label: 'About', href: '/', key: 'home', icon: About },
+  { label: 'Papers', href: '/papers/', key: 'papers', icon: Papers },
+  { label: 'Blog', href: '/blog/', key: 'blog', icon: Blog },
   { label: 'CV', href: '/cv/', key: 'cv', icon: CV },
 ];
 ---

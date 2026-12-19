@@ -5,16 +5,17 @@ import LinkedIn from '../icons/linkedin.svg';
 import Scholar from '../icons/scholar.svg';
 import GitHub from '../icons/github.svg';
 import Mail from '../icons/mail.svg';
+import Arrow from '../icons/arrow-right.svg';
+import PaperList from '../components/PaperList.astro';
+import PostList from '../components/PostList.astro';
 
-const papers = (await getCollection('papers')).sort((a, b) => b.data.year - a.data.year);
-const posts = (await getCollection('posts', (p) => !p.data.draft)).sort(
+const featured = (e: { data: { lists: string[] } }) => e.data.lists.includes('featured');
+const papers = (await getCollection('papers')).filter(featured).sort((a, b) => b.data.year - a.data.year);
+const posts = (await getCollection('posts', (p) => !p.data.draft && featured(p))).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
-// Only public tags become filter buttons.
-const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
-const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
-<Base>
+<Base current="home">
   <section id="about" class="about" aria-labelledby="about-title">
     <h2 id="about-title" class="sr-only">About</h2>
     <img class="portrait" src="/portrait.svg" alt="Photo of Asvin Kumar" width="400" height="400">
@@ -29,40 +30,11 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', 
   </section>
 
   <h2 id="papers">Papers</h2>
-  <ul>
-    {papers.map((p) => p.data.underReview ? (
-      <li>Under review, {p.data.year}{' '}<span class="sub">Details when public.</span></li>
-    ) : (
-      <li><a href={`/papers/${p.id}/`}>{p.data.title}</a>
-{' '}<span class="sub">{p.data.authors.map((a, i) => <>{i > 0 && ', '}{a === 'A. Kumar' ? <b>{a}</b> : a}</>)}</span>{' '}
-        <span class="sub">{p.data.venue}, {p.data.year}{p.data.links.map((l) => <> · <a href={l.href}>{l.label}</a></>)}</span>
-      </li>
-    ))}
-  </ul>
+  <PaperList papers={papers} />
+  <p class="all"><a href="/papers/">All papers<Arrow aria-hidden="true" /></a></p>
 
   <h2 id="blog">Blog</h2>
-  <div class="filters" id="filters">
-    <button aria-pressed="true" data-tag="">All</button>{tags.map((t) => <button data-tag={t}>{t}</button>)}
-  </div>
-  <ul id="posts">
-    {posts.map((p) => (
-      <li class="post" data-tags={p.data.tags.join(' ')}>
-        <span class="date">{fmt.format(p.data.date)}</span><br>
-        <a href={`/blog/${p.id}/`}>{p.data.title}</a>
-        <span class="tags">{p.data.tags.join(' · ')}</span>
-      </li>
-    ))}
-  </ul>
+  <PostList posts={posts} />
+  <p class="all"><a href="/blog/">All posts<Arrow aria-hidden="true" /></a></p>
 </Base>
 
-<script>
-  const f = document.getElementById('filters')!;
-  f.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest('button');
-    if (!b) return;
-    [...f.children].forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll<HTMLElement>('.post').forEach((p) => {
-      p.hidden = !!b.dataset.tag && !p.dataset.tags!.split(' ').includes(b.dataset.tag);
-    });
-  });
-</script>

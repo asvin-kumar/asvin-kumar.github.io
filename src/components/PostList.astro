@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { posts: CollectionEntry<'posts'>[] }
+const { posts } = Astro.props;
+const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<ul>
+  {posts.map((p) => (
+    <li data-item data-tag={p.data.tags.join(' ')} data-year={p.data.date.getUTCFullYear()}>
+      <span class="date">{fmt.format(p.data.date)}</span><br>
+      <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+      <span class="tags">{p.data.tags.join(' · ')}</span>
+    </li>
+  ))}
+</ul>

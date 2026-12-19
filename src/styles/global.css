@@ -29,6 +29,13 @@ li{margin-bottom:1.1rem}
 .sub b{color:var(--ink);font-weight:400}
 .date{color:var(--mute);font-size:.92rem;font-variant-numeric:tabular-nums}
 .filters{font-size:.92rem;color:var(--mute);margin-bottom:1.2rem}
+.filters [data-group]+[data-group]{margin-top:.35rem}
+.empty{font-size:.95rem}
+[data-item][hidden]{display:none}
+.all{margin-top:1rem;font-size:.95rem}
+.all a{display:inline-flex;align-items:center;gap:.3rem}
+.all svg{width:1em;height:1em;transition:transform .15s}
+.all a:hover svg{transform:translateX(2px)}
 .filters button{font:inherit;color:var(--mute);background:none;border:0;cursor:pointer;padding:0;margin-right:.9rem;text-underline-offset:.18em}
 .filters button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
 .post[hidden]{display:none}
