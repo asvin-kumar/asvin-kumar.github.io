@@ -42,23 +42,22 @@ li{margin-bottom:1.1rem}
 .tags{display:block;font-size:.85rem;color:var(--mute)}
 footer{max-width:34rem;margin:4rem auto 0;font-size:.88rem;color:var(--mute);text-align:center}
 footer .mark{color:var(--link);display:block;width:1.5rem;height:1.5rem;margin:0 auto .875rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-/* two-state theme switch: the thumb slides under the active icon; state comes from CSS alone so there is no flash on load */
-.switch{position:relative;display:flex;align-items:center;justify-content:space-between;width:3.6rem;height:1.9rem;padding:0 .3875rem;margin:0 auto .725rem;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer}
-.switch svg{position:relative;width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:color .25s}
-.switch .thumb{position:absolute;top:2px;left:2px;width:calc(1.9rem - 6px);height:calc(1.9rem - 6px);border-radius:50%;background:var(--link);transition:transform .25s cubic-bezier(.4,0,.2,1)}
-.switch .sun{color:var(--bg)}
-.switch .moon{color:var(--mute)}
-:root[data-theme=dark] .switch .thumb{transform:translateX(1.7rem)}
-:root[data-theme=dark] .switch .sun{color:var(--mute)}
-:root[data-theme=dark] .switch .moon{color:var(--bg)}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme=light]) .switch .thumb{transform:translateX(1.7rem)}
-  :root:not([data-theme=light]) .switch .sun{color:var(--mute)}
-  :root:not([data-theme=light]) .switch .moon{color:var(--bg)}
-}
-.switch:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+/* three-way theme switch: light, follow the device, dark. The thumb slides under the chosen icon; state comes from CSS alone, so there is no flash on load */
+.switch{--c:1.7rem;position:relative;display:flex;width:max-content;height:1.9rem;padding:0 .6px;margin:0 auto .725rem;border:1px solid var(--line);border-radius:999px}
+.switch button{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:var(--c);padding:0;color:var(--mute);background:none;border:0;border-radius:50%;cursor:pointer;transition:color .25s}
+.switch svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.switch .thumb{position:absolute;top:2px;left:2px;width:calc(1.9rem - 6px);height:calc(1.9rem - 6px);border-radius:50%;background:var(--link);transform:translateX(var(--c));transition:transform .25s cubic-bezier(.4,0,.2,1)}
+:root[data-theme=light] .switch .thumb{transform:none}
+:root[data-theme=dark] .switch .thumb{transform:translateX(calc(var(--c)*2))}
+.switch [data-set-theme=system],:root[data-theme=light] .switch [data-set-theme=light],:root[data-theme=dark] .switch [data-set-theme=dark]{color:var(--bg)}
+:root[data-theme=light] .switch [data-set-theme=system],:root[data-theme=dark] .switch [data-set-theme=system]{color:var(--mute)}
+/* the "match device" icon follows the layout: phone, tablet or desktop */
+.switch .dev-tablet,.switch .dev-desktop{display:none}
+@media (min-width:760px){.switch .dev-phone{display:none}.switch .dev-tablet{display:block}}
+@media (min-width:960px){.switch .dev-tablet{display:none}.switch .dev-desktop{display:block}}
+.switch button:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 /* brief cross-fade of the page colors when the switch is flipped */
-.themeswap,.themeswap *:not(.thumb){transition:background-color .3s,color .3s,border-color .3s,stroke .3s,fill .3s !important}
+.themeswap,.themeswap *:not(.thumb){transition:background-color .3s,color .3s,border-color .3s,box-shadow .3s,stroke .3s,fill .3s !important}
 @media (prefers-reduced-motion:reduce){.switch .thumb,.switch svg{transition:none}.themeswap,.themeswap *{transition:none !important}}
 
 /* phone: the same links, one thumb away. No box: text on the page, fading in from the bottom edge */
@@ -189,4 +188,60 @@ header nav a[aria-current=page]{color:var(--link)}
     padding:0 1.4rem env(safe-area-inset-bottom);border-width:1px 0 0;border-radius:1rem 1rem 0 0}
   .sgroup:first-child{border-top:0}
   .sgroup:last-child{border-bottom:1px solid var(--line)}
+}
+
+/* prototype switch (phones only) */
+.protos{display:none}
+@media (max-width:759px){
+  .protos{display:block;position:absolute;left:-.55rem;top:1.45rem;z-index:30}
+  .protobtn{display:inline-flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;color:var(--mute);background:none;border:0;border-radius:50%;cursor:pointer}
+  .protobtn svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .protomenu{position:absolute;left:.55rem;top:2.7rem;width:15.5rem;padding:.8rem .9rem .1rem;background:var(--bg);border:1px solid var(--line);border-radius:.8rem;font-size:.9rem;line-height:1.4;box-shadow:0 8px 28px rgba(0,0,0,.1)}
+  .protomenu[hidden]{display:none}
+  .protomenu .lbl{margin:0 0 .35rem;font-size:.8rem;color:var(--mute)}
+  .seg{display:flex;margin-bottom:.8rem;border:1px solid var(--line);border-radius:.55rem;overflow:hidden}
+  .seg button{flex:1;padding:.4rem .4rem;font:inherit;color:var(--mute);background:none;border:0;cursor:pointer}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button[aria-pressed=true]{color:var(--link);background:color-mix(in srgb,var(--link) 9%,var(--bg))}
+}
+
+/* slow-motion inspection of the search animation */
+:root[data-speed=slow]{--slow:8}
+
+/* phone bar, tiles variant: five small floating squares; search grows sideways between them */
+@media (max-width:759px){
+  :root[data-bar=tiles] body{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+  [data-bar=tiles] .bar{--s:36px;--g:8px;--kb:0px;left:1rem;right:1rem;bottom:calc(.9rem + env(safe-area-inset-bottom) + var(--kb));
+    padding:0;background:none;justify-content:center;gap:var(--g);z-index:22;
+    transition:transform .25s ease,left calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1),right calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1),gap calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1)}
+  [data-bar=tiles] .bar.notrans{transition:none}
+  [data-bar=tiles] .bar.away{transform:translateY(calc(100% + 1.8rem + env(safe-area-inset-bottom)))}
+  [data-bar=tiles] .bar a,[data-bar=tiles] .bar .search{flex:0 0 var(--s);min-width:0;height:var(--s);padding:0;overflow:hidden;
+    color:var(--mute);background:var(--bg);border:0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line),0 1px 8px rgba(0,0,0,.05);
+    transition:flex-basis calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1),flex-grow calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1),border-radius calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1),opacity calc(.2s*var(--slow,1)),box-shadow calc(.2s*var(--slow,1)),background-color calc(.2s*var(--slow,1)),color calc(.2s*var(--slow,1))}
+  [data-bar=tiles] .bar.notrans a,[data-bar=tiles] .bar.notrans .search{transition:none}
+  [data-bar=tiles] .bar svg{width:1.25rem;height:1.25rem;flex:none;transition:opacity calc(.18s*var(--slow,1))}
+  [data-bar=tiles] .bar a[aria-current]{color:var(--link);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--link) 45%,var(--line)),0 1px 8px rgba(0,0,0,.05);background:color-mix(in srgb,var(--link) 9%,var(--bg))}
+  /* expanded: the search tile takes all the free width */
+  [data-bar=tiles] .bar.searching .search{flex-grow:1;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--link) 45%,var(--line)),0 1px 8px rgba(0,0,0,.05)}
+  [data-bar=tiles] .bar.searching .search svg{opacity:0}
+  /* push only: tighter edges and gaps while searching, to win the field some width */
+  :root[data-expand=push][data-bar=tiles] .bar.searching{left:.5rem;right:.5rem;gap:6px}
+  /* hide: the four others disappear and the field takes the whole bar */
+  :root[data-expand=hide][data-bar=tiles] .bar.searching{gap:0}
+  :root[data-expand=hide][data-bar=tiles] .bar.searching a{flex-basis:0;opacity:0}
+  /* with slivers: the four others thin out to ticks and stop taking taps */
+  :root:not([data-expand=push]):not([data-expand=hide])[data-bar=tiles] .bar.searching a{flex-basis:6px;border-radius:4px}
+  :root:not([data-expand=push]):not([data-expand=hide])[data-bar=tiles] .bar.searching a svg{opacity:0}
+  /* panel: results become a card above the bar; the field is placed over the expanded tile by script */
+  [data-bar=tiles] .spanel{z-index:23;left:0;right:0;top:auto;bottom:calc(.9rem + 36px + .6rem + env(safe-area-inset-bottom) + var(--kb,0px));
+    width:100%;max-height:calc(100dvh - 9rem);padding:0 1rem;background:none;border:0;border-radius:0;pointer-events:none}
+  [data-bar=tiles] .spanel.leaving .sresults{opacity:0;transition:opacity calc(.12s*var(--slow,1))}
+  [data-bar=tiles] .sresults{pointer-events:auto;padding:0 1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+  [data-bar=tiles] .sgroup:last-child{border-bottom:0}
+  [data-bar=tiles] .sform{position:fixed;gap:.5rem;padding:0 .55rem;background:var(--bg);border:1px solid color-mix(in srgb,var(--link) 45%,var(--line));border-radius:10px;
+    opacity:0;pointer-events:none;overflow:hidden;transition:opacity calc(.15s*var(--slow,1))}
+  [data-bar=tiles] .spanel.ready .sform{opacity:1;pointer-events:auto}
+  [data-bar=tiles] .sform svg{width:1.1rem;height:1.1rem}
+  [data-bar=tiles] .sform input{font-size:1rem}
 }
