@@ -1,5 +1,11 @@
 ---
 import '../styles/global.css';
+import About from '../icons/about.svg';
+import Papers from '../icons/papers.svg';
+import Blog from '../icons/blog.svg';
+import CV from '../icons/cv.svg';
+import Search from '../icons/search.svg';
+import Close from '../icons/close.svg';
 
 interface Props {
   title?: string;
@@ -8,10 +14,10 @@ interface Props {
 const { title, current } = Astro.props;
 const pageTitle = title ? `${title} · Asvin Kumar` : 'Asvin Kumar';
 const links = [
-  { label: 'About', href: '/' },
-  { label: 'Papers', href: '/#papers' },
-  { label: 'Blog', href: '/#blog', key: 'blog' },
-  { label: 'CV', href: '/cv/', key: 'cv' },
+  { label: 'About', href: '/', icon: About },
+  { label: 'Papers', href: '/#papers', icon: Papers },
+  { label: 'Blog', href: '/#blog', key: 'blog', icon: Blog },
+  { label: 'CV', href: '/cv/', key: 'cv', icon: CV },
 ];
 ---
 <!doctype html>
@@ -32,7 +38,10 @@ const links = [
     <nav>
       {links.map((l) => <a href={l.href} aria-current={l.key && l.key === current ? 'page' : undefined}>{l.label}</a>)}
     </nav>
-    <button class="theme" type="button" aria-label="Switch color theme"></button>
+    <div class="tools">
+      <button class="tool searchopen" type="button" aria-label="Search" aria-keyshortcuts="/"><Search aria-hidden="true" /></button>
+      <button class="tool theme" type="button" aria-label="Switch color theme"></button>
+    </div>
   </div>
 </header>
 
@@ -43,12 +52,24 @@ const links = [
 <footer>© {new Date().getFullYear()} Asvin Kumar</footer>
 
 <nav class="bar" aria-label="Sections">
-  {links.map((l) => <a href={l.href} aria-current={l.key && l.key === current ? 'page' : undefined}>{l.label}</a>)}
-  <button class="theme" type="button" aria-label="Switch color theme"></button>
+  {links.slice(0, 2).map((l) => <a href={l.href} aria-label={l.label} aria-current={l.key && l.key === current ? 'page' : undefined}><l.icon aria-hidden="true" /></a>)}
+  <button class="search searchopen" type="button" aria-label="Search"><Search aria-hidden="true" /></button>
+  {links.slice(2).map((l) => <a href={l.href} aria-label={l.label} aria-current={l.key && l.key === current ? 'page' : undefined}><l.icon aria-hidden="true" /></a>)}
 </nav>
 
+
+<div class="scrim" hidden></div>
+<div class="spanel" id="search" role="dialog" aria-modal="true" aria-label="Search the blog" hidden>
+  <form class="sform" role="search">
+    <Search aria-hidden="true" />
+    <input type="search" name="q" placeholder="Search titles, tags and posts" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search the blog">
+    <button class="sclose" type="button" aria-label="Close search"><Close aria-hidden="true" /></button>
+  </form>
+  <div class="sresults" aria-live="polite"></div>
+</div>
 <script>
   import '../scripts/theme.js';
+  import '../scripts/search.js';
   import '../scripts/nav.js';
 </script>
 </body>

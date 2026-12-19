@@ -12,9 +12,12 @@ const { Content } = await render(post);
 const fmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base title={post.data.title} current="blog">
-  <article>
-    <h2 class="pagetitle">{post.data.title}</h2>
-    <p class="mute meta">{fmt.format(post.data.date)}{post.data.tags.length > 0 && ` · ${post.data.tags.join(' · ')}`}</p>
+  <article data-pagefind-body>
+    <h2 class="pagetitle" data-pagefind-meta="title" data-pagefind-weight="10">{post.data.title}</h2>
+    <p class="mute meta">
+      <time datetime={post.data.date.toISOString()} data-pagefind-meta="date[datetime]">{fmt.format(post.data.date)}</time>
+      {post.data.tags.map((t) => <Fragment> · <span data-pagefind-filter="tag">{t}</span></Fragment>)}
+    </p>
     <div class="prose"><Content /></div>
   </article>
 </Base>

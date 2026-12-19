@@ -28,17 +28,19 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', 
     </p>
   </section>
 
+  <div data-pagefind-body data-pagefind-meta="title:Papers" data-pagefind-filter="type:paper">
   <h2 id="papers">Papers</h2>
   <ul>
     {papers.map((p) => p.underReview ? (
-      <li>Under review, {p.year}<span class="sub">Details when public.</span></li>
+      <li>Under review, {p.year}{' '}<span class="sub">Details when public.</span></li>
     ) : (
       <li><a href={p.links?.[0]?.href ?? '#'}>{p.title}</a>
-        <span class="sub">{p.authors.map((a, i) => <>{i > 0 && ', '}{a === 'A. Kumar' ? <b>{a}</b> : a}</>)}</span>
+{' '}<span class="sub">{p.authors.map((a, i) => <>{i > 0 && ', '}{a === 'A. Kumar' ? <b>{a}</b> : a}</>)}</span>{' '}
         <span class="sub">{p.venue}, {p.year}{p.links?.map((l) => <> · <a href={l.href}>{l.label}</a></>)}</span>
       </li>
     ))}
   </ul>
+  </div>
 
   <h2 id="blog">Blog</h2>
   <div class="filters" id="filters">

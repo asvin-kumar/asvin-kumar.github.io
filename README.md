@@ -5,7 +5,7 @@ Personal site, built with [Astro](https://astro.build).
 ```
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # static output in dist/
+npm run build    # static output in dist/, plus the search index (Pagefind)
 ```
 
 - Posts: `src/content/posts/*.md` (front matter: `title`, `date`, `tags`, private `lists`, `draft`)
