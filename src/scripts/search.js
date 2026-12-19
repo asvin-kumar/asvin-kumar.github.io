@@ -71,7 +71,7 @@
     placeForm();
   }
   function openTiles(){
-    inTiles=true;
+    inTiles=true;bar.classList.remove("away");
     bar.classList.add("notrans","searching");placeForm();      // measure the final width
     bar.classList.remove("searching");void bar.offsetWidth;
     bar.classList.remove("notrans");void bar.offsetWidth;
@@ -113,6 +113,7 @@
   function finish(){
     form.style.cssText="";
     panel.hidden=true;scrim.hidden=true;
+    seq++;input.value="";out.innerHTML=""; // forget the last query
     document.documentElement.style.overflow="";
     if(opener){opener.style.visibility="";if(opener.focus)opener.focus()}
   }

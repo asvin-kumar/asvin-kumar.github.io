@@ -211,19 +211,19 @@ header nav a[aria-current=page]{color:var(--link)}
 /* phone bar, tiles variant: five small floating squares; search grows sideways between them */
 @media (max-width:759px){
   :root[data-bar=tiles] body{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
-  [data-bar=tiles] .bar{--s:36px;--g:8px;--kb:0px;left:1rem;right:1rem;bottom:calc(.9rem + env(safe-area-inset-bottom) + var(--kb));
+  [data-bar=tiles] .bar{--s:36px;--g:8px;--kb:0px;left:1rem;right:1rem;bottom:calc(1.75rem + env(safe-area-inset-bottom) + var(--kb));
     padding:0;background:none;justify-content:center;gap:var(--g);z-index:22;
     transition:transform .25s ease,left calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1),right calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1),gap calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1)}
   [data-bar=tiles] .bar.notrans{transition:none}
   [data-bar=tiles] .bar.away{transform:translateY(calc(100% + 1.8rem + env(safe-area-inset-bottom)))}
   [data-bar=tiles] .bar a,[data-bar=tiles] .bar .search{flex:0 0 var(--s);min-width:0;height:var(--s);padding:0;overflow:hidden;
-    color:var(--mute);background:var(--bg);border:0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line),0 1px 8px rgba(0,0,0,.05);
+    color:var(--bg);background:var(--ink);border:0;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.14);
     transition:flex-basis calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1),flex-grow calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1),border-radius calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1),opacity calc(.2s*var(--slow,1)),box-shadow calc(.2s*var(--slow,1)),background-color calc(.2s*var(--slow,1)),color calc(.2s*var(--slow,1))}
   [data-bar=tiles] .bar.notrans a,[data-bar=tiles] .bar.notrans .search{transition:none}
   [data-bar=tiles] .bar svg{width:1.25rem;height:1.25rem;flex:none;transition:opacity calc(.18s*var(--slow,1))}
-  [data-bar=tiles] .bar a[aria-current]{color:var(--link);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--link) 45%,var(--line)),0 1px 8px rgba(0,0,0,.05);background:color-mix(in srgb,var(--link) 9%,var(--bg))}
+  [data-bar=tiles] .bar a[aria-current]{color:var(--bg);background:var(--link)}
   /* expanded: the search tile takes all the free width */
-  [data-bar=tiles] .bar.searching .search{flex-grow:1;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--link) 45%,var(--line)),0 1px 8px rgba(0,0,0,.05)}
+  [data-bar=tiles] .bar.searching .search{flex-grow:1;background:var(--bg);color:var(--link);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--link) 45%,var(--line)),0 1px 8px rgba(0,0,0,.05)}
   [data-bar=tiles] .bar.searching .search svg{opacity:0}
   /* push only: tighter edges and gaps while searching, to win the field some width */
   :root[data-expand=push][data-bar=tiles] .bar.searching{left:.5rem;right:.5rem;gap:6px}
@@ -233,8 +233,9 @@ header nav a[aria-current=page]{color:var(--link)}
   /* with slivers: the four others thin out to ticks and stop taking taps */
   :root:not([data-expand=push]):not([data-expand=hide])[data-bar=tiles] .bar.searching a{flex-basis:6px;border-radius:4px}
   :root:not([data-expand=push]):not([data-expand=hide])[data-bar=tiles] .bar.searching a svg{opacity:0}
+  :root:not([data-expand=push]):not([data-expand=hide])[data-bar=tiles] .bar.searching a[aria-current]{background:var(--ink)}
   /* panel: results become a card above the bar; the field is placed over the expanded tile by script */
-  [data-bar=tiles] .spanel{z-index:23;left:0;right:0;top:auto;bottom:calc(.9rem + 36px + .6rem + env(safe-area-inset-bottom) + var(--kb,0px));
+  [data-bar=tiles] .spanel{z-index:23;left:0;right:0;top:auto;bottom:calc(1.75rem + 36px + .6rem + env(safe-area-inset-bottom) + var(--kb,0px));
     width:100%;max-height:calc(100dvh - 9rem);padding:0 1rem;background:none;border:0;border-radius:0;pointer-events:none}
   [data-bar=tiles] .spanel.leaving .sresults{opacity:0;transition:opacity calc(.12s*var(--slow,1))}
   [data-bar=tiles] .sresults{pointer-events:auto;padding:0 1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px}
