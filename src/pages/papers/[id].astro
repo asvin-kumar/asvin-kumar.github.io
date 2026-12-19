@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ShareButton from '../../components/ShareButton.astro';
 
 export async function getStaticPaths() {
   // Papers under review get no page.
@@ -17,6 +18,7 @@ const d = paper.data;
     <h2 class="pagetitle" data-pagefind-meta="title" data-pagefind-weight="10">{d.title}</h2>
     <p class="meta">{d.authors.map((a, i) => <>{i > 0 && ', '}{a === 'A. Kumar' ? <b>{a}</b> : a}</>)}</p>
     <p class="mute meta"><span data-pagefind-meta="venue">{d.venue}</span>, {d.year}{d.links.map((l) => <> · <a href={l.href}>{l.label}</a></>)}</p>
+    <ShareButton />
     <div class="prose"><Content /></div>
   </article>
 </Base>

@@ -1,0 +1,56 @@
+---
+import Share from '../icons/share.svg';
+import Check from '../icons/check.svg';
+---
+<!-- Phones and tablets open the system share sheet; desktops copy the link. -->
+<button class="share" type="button" data-pagefind-ignore>
+  <Share class="i-share" aria-hidden="true" />
+  <Check class="i-done" aria-hidden="true" />
+  <span class="label" aria-live="polite">Share</span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.share').forEach((btn) => {
+    const label = btn.querySelector('.label')!;
+    let timer: number;
+    const flash = (text: string) => {
+      label.textContent = text;
+      btn.dataset.state = 'done';
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = 'Share';
+        delete btn.dataset.state;
+      }, 2000);
+    };
+    const copy = async (url: string) => {
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.append(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        if (!ok) return flash('Copy failed');
+      }
+      flash('Link copied');
+    };
+    btn.addEventListener('click', async () => {
+      const url = location.origin + location.pathname;
+      const title = document.querySelector('.pagetitle')?.textContent ?? document.title;
+      // A coarse primary pointer means a touch device: use the native picker if there is one.
+      if (matchMedia('(pointer: coarse)').matches && 'share' in navigator) {
+        try {
+          await navigator.share({ title, url });
+        } catch (e) {
+          if ((e as DOMException).name !== 'AbortError') await copy(url);
+        }
+        return;
+      }
+      await copy(url);
+    });
+  });
+</script>
