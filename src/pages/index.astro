@@ -2,6 +2,10 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import papers from '../data/papers.json';
+import LinkedIn from '../icons/linkedin.svg';
+import Scholar from '../icons/scholar.svg';
+import GitHub from '../icons/github.svg';
+import Mail from '../icons/mail.svg';
 
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
@@ -11,14 +15,20 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base>
-  <section id="about" class="about">
+  <section id="about" class="about" aria-labelledby="about-title">
+    <h2 id="about-title" class="sr-only">About</h2>
     <img class="portrait" src="/portrait.svg" alt="Photo of Asvin Kumar" width="400" height="400">
     <p>I’m a PhD student at [University], working on 3D graphics and images: how to capture a scene from photographs and render it again under light that was never there. I’m advised by [Advisor]. Before this I studied [degree] at [institution].</p>
     <p>Outside research I [hobby], [hobby] and keep a slowly growing pile of unfinished side projects. This site is where I keep my papers and notes.</p>
-    <p><a href="#">LinkedIn</a> · <a href="#">Google Scholar</a> · <a href="#">GitHub</a> · <a href="/cv/">CV</a></p>
+    <p class="elsewhere">
+      <a href="#"><LinkedIn aria-hidden="true" />LinkedIn</a>
+      <a href="#"><Scholar aria-hidden="true" />Scholar</a>
+      <a href="#"><GitHub aria-hidden="true" />GitHub</a>
+      <a href="/cv/#contact"><Mail aria-hidden="true" />Email</a>
+    </p>
   </section>
 
-  <h2 id="work">Papers</h2>
+  <h2 id="papers">Papers</h2>
   <ul>
     {papers.map((p) => p.underReview ? (
       <li>Under review, {p.year}<span class="sub">Details when public.</span></li>
@@ -30,7 +40,7 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', 
     ))}
   </ul>
 
-  <h2 id="writing">Writing</h2>
+  <h2 id="blog">Blog</h2>
   <div class="filters" id="filters">
     <button aria-pressed="true" data-tag="">All</button>{tags.map((t) => <button data-tag={t}>{t}</button>)}
   </div>

@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--bg:#fff;--ink:#111;--mute:#6b6b6b;--link:#7a1f33;--line:#e6e6e6}
+:root{--title:1.45rem;color-scheme:light dark;--bg:#fff;--ink:#111;--mute:#6b6b6b;--link:#7a1f33;--line:#e6e6e6}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121212;--ink:#ececec;--mute:#9a9a9a;--link:#cf6b7e;--line:#2b2b2b}}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ececec;--mute:#9a9a9a;--link:#cf6b7e;--line:#2b2b2b}
@@ -10,13 +10,16 @@ body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Literata",Ge
 main,header{max-width:34rem;margin:0 auto}
 a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
 .mute{color:var(--mute)}
-header{display:flex;justify-content:space-between;align-items:baseline;padding:1.6rem 0 0}
+header{display:flex;justify-content:center;align-items:baseline;padding:1.6rem 0 0}
+@media (min-width:760px){header{justify-content:space-between}}
 header a{color:var(--ink);text-decoration:none}
 header nav{display:none}
 header nav a{margin-left:1.4rem;color:var(--mute)}
 header nav a:hover,header .name:hover{color:var(--link)}
-.name{font-weight:600;font-size:1.45rem;line-height:1.2;letter-spacing:-.012em}
-h2{font-size:1rem;font-weight:600;margin:3.4rem 0 .8rem}
+.name{font-weight:600;font-size:var(--title);line-height:1.2;letter-spacing:-.012em}
+h1{font:inherit}
+h2{font-size:var(--title);font-weight:600;line-height:1.2;letter-spacing:-.012em;margin:3.4rem 0 .9rem}
+h3{font-size:1.2rem;font-weight:600;line-height:1.3;margin:3.2rem 0 .9rem}
 p+p{margin-top:1em}
 .about{margin-top:2.4rem}
 .portrait{display:block;width:8rem;height:8rem;object-fit:cover;border-radius:50%;margin:0 auto 1.6rem}
@@ -48,7 +51,7 @@ header .theme{display:none}
   header nav{display:flex;margin-top:.5rem}
   header nav a{margin:0 1.4rem 0 0}
   .theme{position:relative;top:.25rem} /* optical: centers the icon on the link text */
-  .name{font-size:1.65rem}
+  :root{--title:1.65rem}
   .bar{display:none}
   header .theme{display:inline-flex}
   main,header,footer{max-width:42rem}
@@ -58,7 +61,7 @@ header .theme{display:none}
 }
 
 /* cv */
-.pagetitle{font-size:1rem;font-weight:600;margin:2.4rem 0 0}
+.pagetitle{margin-top:2.4rem}
 .dl{margin-top:.4rem;font-size:.92rem}
 .role{margin-bottom:1.3rem}
 .role .when{display:block;font-size:.92rem;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -85,6 +88,10 @@ header .theme{display:none}
   .theme{margin:1.1rem 0 0 -.55rem;top:0}
   main,footer{grid-column:2;margin-left:0;margin-right:0}
   main{padding-top:2rem}
+  /* anchored sections sit on the same baseline as the name in the sidebar */
+  h2[id],#about{scroll-margin-top:3.2rem}
+  /* page titles (CV, posts) sit on the same baseline too */
+  .pagetitle{margin-top:1.2rem}
 }
 
 /* page-level current link (header nav) */
@@ -96,6 +103,16 @@ header nav a[aria-current=page]{color:var(--ink)}
 .prose p+p,.prose ul,.prose ol,.prose pre{margin-top:1em}
 .prose ul{list-style:disc;padding-left:1.3rem}
 .prose li{margin-bottom:.3rem}
-.prose h2{margin-top:2.4rem}
+.prose h2{font-size:1.2rem;line-height:1.3;margin-top:2.4rem}
 .prose pre{overflow-x:auto;font-size:.88rem;line-height:1.5}
 .prose code{font-size:.9em}
+
+/* about: icon links */
+.elsewhere{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1.4rem}
+.elsewhere a{display:inline-flex;align-items:center;gap:.45rem;color:var(--mute);text-decoration:none;font-size:.95rem}
+.elsewhere a:hover{color:var(--link)}
+.elsewhere svg{width:1.1rem;height:1.1rem;flex:none}
+@media (max-width:759px){.elsewhere{justify-content:center}}
+
+/* visually hidden, still read by screen readers */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

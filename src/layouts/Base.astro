@@ -3,14 +3,14 @@ import '../styles/global.css';
 
 interface Props {
   title?: string;
-  current?: 'cv' | 'writing';
+  current?: 'cv' | 'blog';
 }
 const { title, current } = Astro.props;
 const pageTitle = title ? `${title} · Asvin Kumar` : 'Asvin Kumar';
 const links = [
   { label: 'About', href: '/' },
-  { label: 'Papers', href: '/#work' },
-  { label: 'Writing', href: '/#writing', key: 'writing' },
+  { label: 'Papers', href: '/#papers' },
+  { label: 'Blog', href: '/#blog', key: 'blog' },
   { label: 'CV', href: '/cv/', key: 'cv' },
 ];
 ---
@@ -27,7 +27,7 @@ const links = [
 <body>
 
 <header>
-  <a class="name" href="/" id="top">Asvin Kumar</a>
+  <h1 class="sitename"><a class="name" href="/" id="top">Asvin Kumar</a></h1>
   <div class="right">
     <nav>
       {links.map((l) => <a href={l.href} aria-current={l.key && l.key === current ? 'page' : undefined}>{l.label}</a>)}

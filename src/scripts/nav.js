@@ -3,8 +3,8 @@
   var bar=document.querySelector(".bar");if(!bar)return;
   var links=[].slice.call(bar.querySelectorAll("a"));
   function mark(el){links.forEach(function(a){a===el?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")})}
-  if(document.getElementById("work")){
-    var ids=["top","work","writing"];
+  if(document.getElementById("papers")){
+    var ids=["top","papers","blog"];
     function spot(){
       var cur=0,line=innerHeight*.4;
       ids.forEach(function(id,i){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<line)cur=i});

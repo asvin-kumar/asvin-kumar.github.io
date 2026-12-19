@@ -11,9 +11,9 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const fmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
-<Base title={post.data.title} current="writing">
+<Base title={post.data.title} current="blog">
   <article>
-    <h1 class="pagetitle">{post.data.title}</h1>
+    <h2 class="pagetitle">{post.data.title}</h2>
     <p class="mute meta">{fmt.format(post.data.date)}{post.data.tags.length > 0 && ` · ${post.data.tags.join(' · ')}`}</p>
     <div class="prose"><Content /></div>
   </article>
