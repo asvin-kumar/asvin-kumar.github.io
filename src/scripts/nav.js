@@ -3,8 +3,7 @@
   var bar=document.querySelector(".bar");if(!bar)return;
   var links=[].slice.call(bar.querySelectorAll("a"));
   function mark(el){links.forEach(function(a){a===el?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")})}
-  if(/cv\.html$/.test(location.pathname)){mark(links[3]);}
-  else{
+  if(document.getElementById("work")){
     var ids=["top","work","writing"];
     function spot(){
       var cur=0,line=innerHeight*.4;

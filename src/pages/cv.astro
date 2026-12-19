@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import cv from '../data/cv.json';
+import papers from '../data/papers.json';
+
+const sections = [
+  { title: 'Experience', items: cv.experience },
+  { title: 'Education', items: cv.education },
+  {
+    title: 'Publications',
+    items: papers.map((p) =>
+      p.underReview
+        ? { when: String(p.year), what: 'Under review', where: 'Details when public' }
+        : { when: String(p.year), what: p.title!, where: `${p.authors!.join(', ')} · ${p.venue}` },
+    ),
+  },
+  { title: 'Awards', items: cv.awards },
+  { title: 'Service & teaching', items: cv.service },
+];
+---
+<Base title="CV" current="cv">
+  <h1 class="pagetitle">CV</h1>
+  <p class="dl"><span class="mute">asvin [at] utexas [dot] edu</span> · <a href="#">Download PDF</a></p>
+
+  {sections.map((s) => (
+    <>
+      <h2>{s.title}</h2>
+      <ul>
+        {s.items.map((r) => (
+          <li class="role"><span class="when">{r.when}</span><span class="what">{r.what}</span><span class="where">{r.where}</span></li>
+        ))}
+      </ul>
+    </>
+  ))}
+</Base>

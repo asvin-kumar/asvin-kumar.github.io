@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  current?: 'cv' | 'writing';
+}
+const { title, current } = Astro.props;
+const pageTitle = title ? `${title} · Asvin Kumar` : 'Asvin Kumar';
+const links = [
+  { label: 'About', href: '/' },
+  { label: 'Papers', href: '/#work' },
+  { label: 'Writing', href: '/#writing', key: 'writing' },
+  { label: 'CV', href: '/cv/', key: 'cv' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>{pageTitle}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+  <script is:inline>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+
+<header>
+  <a class="name" href="/" id="top">Asvin Kumar</a>
+  <div class="right">
+    <nav>
+      {links.map((l) => <a href={l.href} aria-current={l.key && l.key === current ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <button class="theme" type="button" aria-label="Switch color theme"></button>
+  </div>
+</header>
+
+<main>
+  <slot />
+</main>
+
+<footer>© {new Date().getFullYear()} Asvin Kumar</footer>
+
+<nav class="bar" aria-label="Sections">
+  {links.map((l) => <a href={l.href} aria-current={l.key && l.key === current ? 'page' : undefined}>{l.label}</a>)}
+  <button class="theme" type="button" aria-label="Switch color theme"></button>
+</nav>
+
+<script>
+  import '../scripts/theme.js';
+  import '../scripts/nav.js';
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "experience": [
+    { "when": "2023 – present", "what": "PhD student, Computer Science", "where": "[University] · advised by [Advisor]" },
+    { "when": "Summer 2025", "what": "Research intern", "where": "[Lab or company] · [City]" },
+    { "when": "2021 – 2023", "what": "Research assistant", "where": "[Lab] · [Institution]" }
+  ],
+  "education": [
+    { "when": "2023 – present", "what": "PhD, Computer Science", "where": "[University]" },
+    { "when": "2019 – 2023", "what": "[Degree], [Field]", "where": "[Institution]" }
+  ],
+  "awards": [
+    { "when": "2025", "what": "[Fellowship or award]", "where": "[Awarding body]" },
+    { "when": "2023", "what": "[Another honor]", "where": "[Awarding body]" }
+  ],
+  "service": [
+    { "when": "2026", "what": "Reviewer", "where": "[Venue]" },
+    { "when": "Fall 2024", "what": "Teaching assistant, [Course]", "where": "[University]" }
+  ]
+}
