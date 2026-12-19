@@ -67,7 +67,7 @@
   }
   function lift(){ // keep the bar above the on-screen keyboard
     var v=window.visualViewport;if(!v||!bar)return;
-    bar.style.setProperty("--kb",Math.max(0,innerHeight-v.height-v.offsetTop)+"px");
+    document.documentElement.style.setProperty("--kb",Math.max(0,innerHeight-v.height-v.offsetTop)+"px"); // on <html>: the bar and the results panel are siblings, both need it
     placeForm();
   }
   function openTiles(){
@@ -93,7 +93,7 @@
     if(window.visualViewport){visualViewport.removeEventListener("resize",lift);visualViewport.removeEventListener("scroll",lift)}
     setTimeout(function(){
       followId++;
-      bar.style.removeProperty("--kb");
+      document.documentElement.style.removeProperty("--kb");
       panel.classList.remove("leaving");
       finish();
       scrim.getAnimations().forEach(function(x){x.cancel()});

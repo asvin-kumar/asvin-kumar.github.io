@@ -31,7 +31,7 @@ const links = [
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-  <script is:inline>try{var d=document.documentElement,t=localStorage.getItem("theme");if(t)d.dataset.theme=t;var pb=localStorage.getItem("proto-bar"),pe=localStorage.getItem("proto-expand"),ps=localStorage.getItem("proto-speed");if(pb)d.dataset.bar=pb;if(pe)d.dataset.expand=pe;if(ps)d.dataset.speed=ps}catch(e){}</script>
+  <script is:inline>try{var d=document.documentElement,t=localStorage.getItem("theme");if(t)d.dataset.theme=t;var pb=localStorage.getItem("proto-bar"),pe=localStorage.getItem("proto-expand"),ps=localStorage.getItem("proto-speed"),pt=localStorage.getItem("proto-tone");if(pb)d.dataset.bar=pb;if(pe)d.dataset.expand=pe;if(ps)d.dataset.speed=ps;if(pt)d.dataset.tone=pt}catch(e){}</script>
 </head>
 <body>
 
@@ -53,6 +53,8 @@ const links = [
       <div class="seg" role="group" aria-label="Bottom bar"><button type="button" data-set="bar" data-val="classic">Classic</button><button type="button" data-set="bar" data-val="tiles">Tiles</button></div>
       <p class="lbl">Tiles: search expands</p>
       <div class="seg" role="group" aria-label="Search expansion"><button type="button" data-set="expand" data-val="sliver">Slivers</button><button type="button" data-set="expand" data-val="push">Push</button><button type="button" data-set="expand" data-val="hide">Hide</button></div>
+      <p class="lbl">Tiles: colors</p>
+      <div class="seg" role="group" aria-label="Tile colors"><button type="button" data-set="tone" data-val="inverted">Inverted</button><button type="button" data-set="tone" data-val="light">Light</button></div>
       <p class="lbl">Animation speed</p>
       <div class="seg" role="group" aria-label="Animation speed"><button type="button" data-set="speed" data-val="normal">Normal</button><button type="button" data-set="speed" data-val="slow">Slow (8×)</button></div>
     </div>

@@ -2,7 +2,7 @@
 (function(){
   var root=document.documentElement,wrap=document.querySelector(".protos");if(!wrap)return;
   var btn=wrap.querySelector(".protobtn"),menu=wrap.querySelector(".protomenu");
-  var defaults={bar:"classic",expand:"sliver",speed:"normal"};
+  var defaults={bar:"classic",expand:"sliver",speed:"normal",tone:"inverted"};
   function get(k){return root.dataset[k]||defaults[k]}
   function sync(){wrap.querySelectorAll("[data-set]").forEach(function(b){b.setAttribute("aria-pressed",get(b.dataset.set)===b.dataset.val)})}
   function toggle(open){menu.hidden=!open;btn.setAttribute("aria-expanded",open)}

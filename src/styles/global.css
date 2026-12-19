@@ -211,7 +211,7 @@ header nav a[aria-current=page]{color:var(--link)}
 /* phone bar, tiles variant: five small floating squares; search grows sideways between them */
 @media (max-width:759px){
   :root[data-bar=tiles] body{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
-  [data-bar=tiles] .bar{--s:36px;--g:8px;--kb:0px;left:1rem;right:1rem;bottom:calc(1.75rem + env(safe-area-inset-bottom) + var(--kb));
+  [data-bar=tiles] .bar{--s:36px;--g:8px;left:1rem;right:1rem;bottom:calc(1.75rem + env(safe-area-inset-bottom) + var(--kb,0px));
     padding:0;background:none;justify-content:center;gap:var(--g);z-index:22;
     transition:transform .25s ease,left calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1),right calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1),gap calc(.32s*var(--slow,1)) cubic-bezier(.4,0,.2,1)}
   [data-bar=tiles] .bar.notrans{transition:none}
@@ -236,7 +236,7 @@ header nav a[aria-current=page]{color:var(--link)}
   :root:not([data-expand=push]):not([data-expand=hide])[data-bar=tiles] .bar.searching a[aria-current]{background:var(--ink)}
   /* panel: results become a card above the bar; the field is placed over the expanded tile by script */
   [data-bar=tiles] .spanel{z-index:23;left:0;right:0;top:auto;bottom:calc(1.75rem + 36px + .6rem + env(safe-area-inset-bottom) + var(--kb,0px));
-    width:100%;max-height:calc(100dvh - 9rem);padding:0 1rem;background:none;border:0;border-radius:0;pointer-events:none}
+    width:100%;max-height:calc(100dvh - 9rem - var(--kb,0px));padding:0 1rem;background:none;border:0;border-radius:0;pointer-events:none}
   [data-bar=tiles] .spanel.leaving .sresults{opacity:0;transition:opacity calc(.12s*var(--slow,1))}
   [data-bar=tiles] .sresults{pointer-events:auto;padding:0 1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px}
   [data-bar=tiles] .sgroup:last-child{border-bottom:0}
@@ -245,4 +245,9 @@ header nav a[aria-current=page]{color:var(--link)}
   [data-bar=tiles] .spanel.ready .sform{opacity:1;pointer-events:auto}
   [data-bar=tiles] .sform svg{width:1.1rem;height:1.1rem}
   [data-bar=tiles] .sform input{font-size:1rem}
+  /* colors: light = the earlier scheme (pale tiles, tinted current page); the default is the inverted one above */
+  :root[data-tone=light][data-bar=tiles] .bar a,:root[data-tone=light][data-bar=tiles] .bar .search{color:var(--mute);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line),0 1px 8px rgba(0,0,0,.05)}
+  :root[data-tone=light][data-bar=tiles] .bar a[aria-current]{color:var(--link);background:color-mix(in srgb,var(--link) 9%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--link) 45%,var(--line)),0 1px 8px rgba(0,0,0,.05)}
+  :root[data-tone=light][data-bar=tiles] .bar.searching .search{color:var(--mute);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--link) 45%,var(--line)),0 1px 8px rgba(0,0,0,.05)}
+  :root[data-tone=light]:not([data-expand=push]):not([data-expand=hide])[data-bar=tiles] .bar.searching a[aria-current]{background:color-mix(in srgb,var(--link) 9%,var(--bg))}
 }
