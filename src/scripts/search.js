@@ -41,16 +41,15 @@
     if(!items.length){note("Nothing found for “"+q+"”.");return}
     var ul=document.createElement("ul");
     items.forEach(function(d){
-      var isPaper=d.filters&&d.filters.type&&d.filters.type.indexOf("paper")>-1;
-      var sub=d.sub_results&&d.sub_results[0];
-      var li=document.createElement("li"),a=document.createElement("a");a.href=isPaper&&sub?sub.url:d.url;
+      var li=document.createElement("li"),a=document.createElement("a");a.href=d.url;
       var t=document.createElement("span");t.className="r-title";t.textContent=d.meta.title||d.url;
       var m=document.createElement("span");m.className="r-meta";
       var bits=[];
+      if(d.meta.venue)bits.push(d.meta.venue);
       if(d.meta.date){var dt=new Date(d.meta.date);if(!isNaN(dt))bits.push(fmt.format(dt))}
       if(d.filters&&d.filters.tag)bits=bits.concat(d.filters.tag);
       m.textContent=bits.join(" · ");
-      var x=document.createElement("span");x.className="r-ex";x.innerHTML=(isPaper&&sub?sub.excerpt.replace(/^Papers\.\s*/,""):d.excerpt);
+      var x=document.createElement("span");x.className="r-ex";x.innerHTML=d.excerpt;
       a.appendChild(t);a.appendChild(m);a.appendChild(x);li.appendChild(a);ul.appendChild(li);
     });
     out.innerHTML="";out.appendChild(ul);

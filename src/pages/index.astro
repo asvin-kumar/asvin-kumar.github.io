@@ -1,12 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import papers from '../data/papers.json';
 import LinkedIn from '../icons/linkedin.svg';
 import Scholar from '../icons/scholar.svg';
 import GitHub from '../icons/github.svg';
 import Mail from '../icons/mail.svg';
 
+const papers = (await getCollection('papers')).sort((a, b) => b.data.year - a.data.year);
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
@@ -28,19 +28,17 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', 
     </p>
   </section>
 
-  <div data-pagefind-body data-pagefind-meta="title:Papers" data-pagefind-filter="type:paper">
   <h2 id="papers">Papers</h2>
   <ul>
-    {papers.map((p) => p.underReview ? (
-      <li>Under review, {p.year}{' '}<span class="sub">Details when public.</span></li>
+    {papers.map((p) => p.data.underReview ? (
+      <li>Under review, {p.data.year}{' '}<span class="sub">Details when public.</span></li>
     ) : (
-      <li><a href={p.links?.[0]?.href ?? '#'}>{p.title}</a>
-{' '}<span class="sub">{p.authors.map((a, i) => <>{i > 0 && ', '}{a === 'A. Kumar' ? <b>{a}</b> : a}</>)}</span>{' '}
-        <span class="sub">{p.venue}, {p.year}{p.links?.map((l) => <> · <a href={l.href}>{l.label}</a></>)}</span>
+      <li><a href={`/papers/${p.id}/`}>{p.data.title}</a>
+{' '}<span class="sub">{p.data.authors.map((a, i) => <>{i > 0 && ', '}{a === 'A. Kumar' ? <b>{a}</b> : a}</>)}</span>{' '}
+        <span class="sub">{p.data.venue}, {p.data.year}{p.data.links.map((l) => <> · <a href={l.href}>{l.label}</a></>)}</span>
       </li>
     ))}
   </ul>
-  </div>
 
   <h2 id="blog">Blog</h2>
   <div class="filters" id="filters">
@@ -50,7 +48,7 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', 
     {posts.map((p) => (
       <li class="post" data-tags={p.data.tags.join(' ')}>
         <span class="date">{fmt.format(p.data.date)}</span><br>
-        <a href={`/writing/${p.id}/`}>{p.data.title}</a>
+        <a href={`/blog/${p.id}/`}>{p.data.title}</a>
         <span class="tags">{p.data.tags.join(' · ')}</span>
       </li>
     ))}

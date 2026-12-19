@@ -16,4 +16,17 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+const papers = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/papers' }),
+  schema: z.object({
+    title: z.string(),
+    authors: z.array(z.string()),
+    venue: z.string(),
+    year: z.number(),
+    links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    // While true: no page, not searchable, shown only as "Under review".
+    underReview: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, papers };

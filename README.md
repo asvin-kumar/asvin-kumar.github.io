@@ -9,7 +9,7 @@ npm run build    # static output in dist/, plus the search index (Pagefind)
 ```
 
 - Posts: `src/content/posts/*.md` (front matter: `title`, `date`, `tags`, private `lists`, `draft`)
-- Papers: `src/data/papers.json` (used by the home page and the CV)
+- Papers: one Markdown file each in `src/content/papers/` (abstract is the body; `underReview: true` hides a paper from pages and search). Used by the home page, the CV and `/papers/<name>/`
 - CV entries: `src/data/cv.json`
 - Styles: `src/styles/global.css`
 

@@ -1,17 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import cv from '../data/cv.json';
-import papers from '../data/papers.json';
+import { getCollection } from 'astro:content';
 
+const papers = (await getCollection('papers')).sort((a, b) => b.data.year - a.data.year);
 const sections = [
   { title: 'Experience', items: cv.experience },
   { title: 'Education', items: cv.education },
   {
     title: 'Publications',
     items: papers.map((p) =>
-      p.underReview
-        ? { when: String(p.year), what: 'Under review', where: 'Details when public' }
-        : { when: String(p.year), what: p.title!, where: `${p.authors!.join(', ')} · ${p.venue}` },
+      p.data.underReview
+        ? { when: String(p.data.year), what: 'Under review', where: 'Details when public' }
+        : { when: String(p.data.year), what: p.data.title, where: `${p.data.authors.join(', ')} · ${p.data.venue}` },
     ),
   },
   { title: 'Awards', items: cv.awards },
