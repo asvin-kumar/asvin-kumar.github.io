@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Asvin Kumar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="name" href="#top" id="top">Asvin Kumar</a>
+  <div class="right"><nav><a href="#top">About</a><a href="#work">Papers</a><a href="#writing">Writing</a><a href="cv.html">CV</a></nav><button class="theme" type="button" aria-label="Switch color theme"></button></div>
+</header>
+
+<main>
+  <section id="about" class="about">
+    <img class="portrait" src="portrait.svg" alt="Photo of Asvin Kumar" width="400" height="400">
+    <p>I’m a PhD student at [University], working on 3D graphics and images: how to capture a scene from photographs and render it again under light that was never there. I’m advised by [Advisor]. Before this I studied [degree] at [institution].</p>
+    <p>Outside research I [hobby], [hobby] and keep a slowly growing pile of unfinished side projects. This site is where I keep my papers and notes.</p>
+    <p><a href="#">Email</a> · <a href="#">Google Scholar</a> · <a href="#">GitHub</a> · <a href="cv.html">CV</a></p>
+  </section>
+
+  <h2 id="work">Papers</h2>
+  <ul>
+    <li><a href="#">Relightable Surface Reconstruction from Casual Photo Captures</a>
+      <span class="sub"><b>A. Kumar</b>, B. Coauthor, C. Advisor</span>
+      <span class="sub">ICCV Workshops, 2025 · <a href="#">pdf</a> · <a href="#">code</a></span></li>
+    <li>Under review, 2026
+      <span class="sub">Details when public.</span></li>
+  </ul>
+
+  <h2 id="writing">Writing</h2>
+  <div class="filters" id="filters">
+    <button aria-pressed="true" data-tag="">All</button><button data-tag="graphics">graphics</button><button data-tag="imaging">imaging</button><button data-tag="notes">notes</button><button data-tag="projects">projects</button>
+  </div>
+  <ul id="posts">
+    <li class="post" data-tags="graphics notes"><span class="date">Nov 2026</span><br><a href="#">Transmittance is the whole story in volume rendering</a><span class="tags">graphics · notes</span></li>
+    <li class="post" data-tags="graphics projects"><span class="date">Sep 2026</span><br><a href="#">A path tracer in 400 lines, annotated</a><span class="tags">graphics · projects</span></li>
+    <li class="post" data-tags="imaging notes"><span class="date">Jun 2026</span><br><a href="#">Color management notes I wish I’d had earlier</a><span class="tags">imaging · notes</span></li>
+    <li class="post" data-tags="graphics notes"><span class="date">Mar 2026</span><br><a href="#">Reading list: inverse rendering</a><span class="tags">graphics · notes</span></li>
+    <li class="post" data-tags="projects"><span class="date">Dec 2025</span><br><a href="#">Building a split keyboard, badly and then well</a><span class="tags">projects</span></li>
+  </ul>
+</main>
+
+<footer>© 2026 Asvin Kumar</footer>
+
+<nav class="bar" aria-label="Sections">
+  <a href="#top">About</a><a href="#work">Papers</a><a href="#writing">Writing</a><a href="cv.html">CV</a><button class="theme" type="button" aria-label="Switch color theme"></button>
+</nav>
+
+<script>
+const f=document.getElementById('filters');
+f.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  [...f.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.post').forEach(p=>p.hidden=b.dataset.tag&&!p.dataset.tags.split(' ').includes(b.dataset.tag));
+});
+</script>
+<script src="theme.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>
