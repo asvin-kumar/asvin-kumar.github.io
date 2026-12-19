@@ -15,13 +15,11 @@ const sections = [
         : { when: String(p.data.year), what: p.data.title, href: `/papers/${p.id}/`, where: `${p.data.authors.join(', ')} · ${p.data.venue}` },
     ),
   },
-  { title: 'Awards', items: cv.awards },
-  { title: 'Service & teaching', items: cv.service },
 ];
 ---
 <Base title="CV" current="cv">
   <h2 class="pagetitle">CV</h2>
-  <p class="dl" id="contact"><span class="mute">asvin [at] utexas [dot] edu</span> · <a href="#">Download PDF</a></p>
+  <p class="dl" id="contact"><span class="mute">asvin [at] utexas [dot] edu</span> · <a href="/asvin-kumar-cv.pdf" download>Download CV</a></p>
 
   {sections.map((s) => (
     <>

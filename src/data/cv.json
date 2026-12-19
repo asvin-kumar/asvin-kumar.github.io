@@ -1,19 +1,16 @@
 {
   "experience": [
-    { "when": "2023 – present", "what": "PhD student, Computer Science", "where": "[University] · advised by [Advisor]" },
-    { "when": "Summer 2025", "what": "Research intern", "where": "[Lab or company] · [City]" },
-    { "when": "2021 – 2023", "what": "Research assistant", "where": "[Lab] · [Institution]" }
+    { "when": "2022 – present", "what": "PhD student, LIVE", "where": "University of Texas at Austin · advised by Alan Bovik" },
+    { "when": "Summer 2026", "what": "Research intern", "where": "Samsung Research America · Plano, TX" },
+    { "when": "Summer 2025", "what": "Research intern", "where": "Meta - Reality Labs Research · Redmond, WA" },
+    { "when": "2024 – present", "what": "Graduate Teaching Assistant", "where": "ECE 412 · UT Austin" },
+    { "when": "2022 – 2024", "what": "Graduate Research Assistant", "where": "UT LIVE · UT Austin" },
+    { "when": "2019 - 2022", "what": "Senior Associate Software Engineer", "where": "MathWorks · Hyderabad, India" }
   ],
   "education": [
-    { "when": "2023 – present", "what": "PhD, Computer Science", "where": "[University]" },
-    { "when": "2019 – 2023", "what": "[Degree], [Field]", "where": "[Institution]" }
+    { "when": "2022 – present", "what": "PhD, Electrical Engineering", "where": "University of Texas at Austin" },
+    { "when": "2015 – 2019", "what": "Bachelor of Technology, Electrical Engineering", "where": "Indian Institute of Technology · Hyderabad, India" }
   ],
-  "awards": [
-    { "when": "2025", "what": "[Fellowship or award]", "where": "[Awarding body]" },
-    { "when": "2023", "what": "[Another honor]", "where": "[Awarding body]" }
-  ],
-  "service": [
-    { "when": "2026", "what": "Reviewer", "where": "[Venue]" },
-    { "when": "Fall 2024", "what": "Teaching assistant, [Course]", "where": "[University]" }
-  ]
+  "awards": [],
+  "service": []
 }

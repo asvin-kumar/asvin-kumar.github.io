@@ -18,13 +18,14 @@ const posts = (await getCollection('posts', (p) => !p.data.draft && featured(p))
 <Base current="home">
   <section id="about" class="about" aria-labelledby="about-title">
     <h2 id="about-title" class="sr-only">About</h2>
-    <img class="portrait" src="/portrait.svg" alt="Photo of Asvin Kumar" width="400" height="400">
-    <p>I’m a PhD student at [University], working on 3D graphics and images: how to capture a scene from photographs and render it again under light that was never there. I’m advised by [Advisor]. Before this I studied [degree] at [institution].</p>
-    <p>Outside research I [hobby], [hobby] and keep a slowly growing pile of unfinished side projects. This site is where I keep my papers and notes.</p>
+    <img class="portrait" src="/portrait.jpg" alt="Photo of Asvin Kumar" width="400" height="400">
+    <p>I’m a PhD student at the <a href="https://live.ece.utexas.edu/">Laboratory for Image and Video Engineering (LIVE)</a> in the Electrical and Computer Engineering department of the University of Texas at Austin. I’m advised by <a href="https://ece.utexas.edu/people/faculty/alan-bovik">Alan Bovik</a> and I work at the intersection of image quality, encoding pipelines and novel 3D graphics representations.</p>
+    <p>Prior to this, I graduated with a Bachelor of Technology degree in <a href="https://ee.iith.ac.in/">Electrical Engineering from the Indian Institute of Technology - Hyderabad</a> in 2019 and designed FPGA IP for the <a href="https://www.mathworks.com/products/deep-learning-hdl.html">Deep Learning HDL Toolbox</a> at MathWprks for 3 years.</p>
+    <p>Outside research, I enjoy biking around Austin with my friends, rowing at <a href="https://austinrowing.org/">ARC</a>, tending to my <a href="https://maps.app.goo.gl/jswubzcS1LqCwCn79">community garden</a> and going on side quests. This site is where I showcase my work and write about my interests.</p>
     <p class="elsewhere">
-      <a href="#"><LinkedIn aria-hidden="true" />LinkedIn</a>
-      <a href="#"><Scholar aria-hidden="true" />Scholar</a>
-      <a href="#"><GitHub aria-hidden="true" />GitHub</a>
+      <a href="https://www.linkedin.com/in/asvin-kumar-v"><LinkedIn aria-hidden="true" />LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=INNgafEAAAAJ&hl=en"><Scholar aria-hidden="true" />Scholar</a>
+      <a href="https://github.com/asvin-kumar"><GitHub aria-hidden="true" />GitHub</a>
       <a href="/cv/#contact"><Mail aria-hidden="true" />Email</a>
     </p>
   </section>

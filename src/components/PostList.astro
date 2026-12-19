@@ -6,7 +6,7 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', 
 ---
 <ul>
   {posts.map((p) => (
-    <li data-item data-tag={p.data.tags.join(' ')} data-year={p.data.date.getUTCFullYear()}>
+    <li data-item data-tag={p.data.tags.join('|')} data-year={p.data.date.getUTCFullYear()}>
       <span class="date">{fmt.format(p.data.date)}</span><br>
       <a href={`/blog/${p.id}/`}>{p.data.title}</a>
       <span class="tags">{p.data.tags.join(' · ')}</span>

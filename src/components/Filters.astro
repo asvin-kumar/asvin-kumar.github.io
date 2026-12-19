@@ -26,7 +26,7 @@ const { tags, years } = Astro.props;
     let shown = 0;
     items.forEach((it) => {
       const ok =
-        (!state.tag || it.dataset.tag!.split(' ').includes(state.tag)) &&
+        (!state.tag || it.dataset.tag!.split('|').includes(state.tag)) &&
         (!state.year || it.dataset.year === state.year);
       it.hidden = !ok;
       if (ok) shown++;

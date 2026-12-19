@@ -2,7 +2,8 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const tag = z.enum(['graphics', 'imaging', 'notes', 'projects']);
+// Free-form: the filter buttons are compiled from whatever tags the pages use.
+const tag = z.string().trim().min(1);
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
