@@ -6,6 +6,7 @@ import Blog from '../icons/blog.svg';
 import CV from '../icons/cv.svg';
 import Search from '../icons/search.svg';
 import Close from '../icons/close.svg';
+import Asterism from '../icons/asterism.svg';
 
 interface Props {
   title?: string;
@@ -26,6 +27,7 @@ const links = [
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>{pageTitle}</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
   <script is:inline>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -40,7 +42,6 @@ const links = [
     </nav>
     <div class="tools">
       <button class="tool searchopen" type="button" aria-label="Search" aria-keyshortcuts="/"><Search aria-hidden="true" /></button>
-      <button class="tool theme" type="button" aria-label="Switch color theme"></button>
     </div>
   </div>
 </header>
@@ -49,7 +50,13 @@ const links = [
   <slot />
 </main>
 
-<footer>© {new Date().getFullYear()} Asvin Kumar</footer>
+<footer>
+  <Asterism class="mark" aria-hidden="true" />
+  <div class="legal">
+    <button class="tool theme" type="button" aria-label="Switch color theme"></button>
+    <span>© {new Date().getFullYear()} Asvin Kumar</span>
+  </div>
+</footer>
 
 <nav class="bar" aria-label="Sections">
   {links.slice(0, 2).map((l) => <a href={l.href} aria-label={l.label} aria-current={l.key && l.key === current ? 'page' : undefined}><l.icon aria-hidden="true" /></a>)}
